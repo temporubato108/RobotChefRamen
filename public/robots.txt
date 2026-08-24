@@ -1,0 +1,51 @@
+﻿# ================================================================
+# Robots.txt for Robot Chef Ramen (로봇 셰프의 라면 레시피)
+# ================================================================
+
+# 1. Allow major search engines for educational discovery
+User-agent: Googlebot
+Allow: /
+
+User-agent: Yeti
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Daumoa
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+# 2. Block aggressive AI scraping bots & unauthorized content harvesters
+User-agent: GPTBot
+Disallow: /
+
+User-agent: ChatGPT-User
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: Claude-Web
+Disallow: /
+
+User-agent: Bytespider
+Disallow: /
+
+User-agent: Diffbot
+Disallow: /
+
+User-agent: PetalBot
+Disallow: /
+
+User-agent: Scrapy
+Disallow: /
+
+# 3. Default fallback for standard users and browsers
+User-agent: *
+Allow: /
