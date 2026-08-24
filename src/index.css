@@ -1,0 +1,803 @@
+@import "tailwindcss";
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    image-rendering: pixelated;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Galmuri11', 'Galmuri9', 'Press Start 2P', monospace, sans-serif;
+    background-color: #faf7f2;
+    color: #1e293b;
+    overflow-x: hidden;
+  }
+}
+
+/* ========================================================= */
+/* 16-BIT RETRO PIXEL KEYFRAME ANIMATIONS                    */
+/* ========================================================= */
+
+@keyframes bounce-subtle {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+/* Fast Button Flash for Game Start */
+@keyframes button-flash {
+  0%, 100% {
+    opacity: 1;
+    filter: brightness(1);
+  }
+  25%, 75% {
+    opacity: 0.25;
+    filter: brightness(1.6);
+  }
+  50% {
+    opacity: 1;
+    filter: brightness(2);
+  }
+}
+
+.animate-button-flash {
+  animation: button-flash 0.12s steps(2) infinite;
+}
+
+/* Smooth Fade In for screens */
+@keyframes fade-in-smooth {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-smooth {
+  animation: fade-in-smooth 0.6s ease-out forwards;
+}
+
+/* Scene Transition: Smooth Stage Exit */
+@keyframes scene-leave-slide {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-16px) scale(0.97);
+  }
+}
+
+.animate-scene-leave {
+  animation: scene-leave-slide 0.55s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* Scene Transition: Smooth Stage Enter */
+@keyframes scene-enter-slide {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-scene-enter {
+  animation: scene-enter-slide 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Pure Opacity Fade In without Transform */
+@keyframes fade-in-opacity {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-fade-in-opacity {
+  animation: fade-in-opacity 0.4s ease-out forwards;
+}
+
+/* Robot Eye Double Blink (2s period: open -> blink 1 -> open -> blink 2 -> open) */
+@keyframes robot-double-blink-open {
+  0%, 69.9%, 76%, 81.9%, 88%, 100% {
+    opacity: 1;
+  }
+  70%, 75.9%, 82%, 87.9% {
+    opacity: 0;
+  }
+}
+
+@keyframes robot-double-blink-closed {
+  0%, 69.9%, 76%, 81.9%, 88%, 100% {
+    opacity: 0;
+  }
+  70%, 75.9%, 82%, 87.9% {
+    opacity: 1;
+  }
+}
+
+.animate-eye-double-blink-open {
+  animation: robot-double-blink-open 2s steps(1) infinite;
+}
+
+.animate-eye-double-blink-closed {
+  animation: robot-double-blink-closed 2s steps(1) infinite;
+}
+
+@keyframes nod {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  30% {
+    transform: translateY(6px) rotate(-3deg);
+  }
+  60% {
+    transform: translateY(-2px) rotate(2deg);
+  }
+}
+
+/* Screen Shake for Catastrophic Fire / Explosions */
+@keyframes screen-shake {
+  0%, 100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  15% {
+    transform: translate(-6px, 4px) rotate(-1deg);
+  }
+  30% {
+    transform: translate(6px, -4px) rotate(1deg);
+  }
+  45% {
+    transform: translate(-5px, -3px) rotate(-1deg);
+  }
+  60% {
+    transform: translate(4px, 4px) rotate(1deg);
+  }
+  75% {
+    transform: translate(-3px, 1px) rotate(0deg);
+  }
+  90% {
+    transform: translate(2px, -2px) rotate(0deg);
+  }
+}
+
+/* Pot Landing & Settling Wobble */
+@keyframes pot-drop-land {
+  0% {
+    transform: translateY(-50px) scale(0.95);
+    opacity: 0;
+  }
+  60% {
+    transform: translateY(0) scale(1.06, 0.92);
+    opacity: 1;
+  }
+  75% {
+    transform: translateY(-8px) scale(0.98, 1.03);
+  }
+  90% {
+    transform: translateY(0) scale(1.02, 0.98);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Robot Arm Entering and Exiting */
+@keyframes arm-enter-exit {
+  0% {
+    transform: translateX(100%) translateY(-20px);
+    opacity: 0;
+  }
+  25% {
+    transform: translateX(0) translateY(0);
+    opacity: 1;
+  }
+  75% {
+    transform: translateX(0) translateY(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(100%) translateY(-20px);
+    opacity: 0;
+  }
+}
+
+/* Trickling Water Stream Pouring Animation from Top */
+@keyframes water-pour-from-top {
+  0% {
+    height: 0;
+    opacity: 0;
+  }
+  15% {
+    height: 100%;
+    opacity: 0.95;
+  }
+  85% {
+    height: 100%;
+    opacity: 0.95;
+  }
+  100% {
+    height: 0;
+    opacity: 0;
+  }
+}
+
+@keyframes water-container-fade {
+  0% {
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes water-pour-stream {
+  0% {
+    height: 0;
+    opacity: 0;
+  }
+  15% {
+    height: 100%;
+    opacity: 0.95;
+  }
+  85% {
+    height: 100%;
+    opacity: 0.95;
+  }
+  100% {
+    height: 0;
+    opacity: 0;
+  }
+}
+
+/* Trickling Droplets Flowing Down Along Stream */
+@keyframes water-drop-cascade {
+  0% {
+    transform: translateY(-20px) scale(0.8);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(110px) scale(1.1);
+    opacity: 0;
+  }
+}
+
+/* Water Splash Ripple at Landing Point */
+@keyframes water-splash-ripple {
+  0% {
+    transform: scale(0.3);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+
+/* Water Level Rising in Pot */
+@keyframes water-level-rise {
+  0% {
+    height: 3px;
+    opacity: 0.3;
+  }
+  100% {
+    height: 16px;
+    opacity: 0.95;
+  }
+}
+
+/* Sparks Flying */
+@keyframes spark-flicker {
+  0%, 100% {
+    opacity: 0;
+    transform: scale(0.3) rotate(0deg);
+  }
+  15% {
+    opacity: 1;
+    transform: scale(1.25) rotate(12deg);
+  }
+  30% {
+    opacity: 0.1;
+    transform: scale(0.6) rotate(-8deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.35) rotate(20deg);
+  }
+  75% {
+    opacity: 0.2;
+    transform: scale(0.7) rotate(-15deg);
+  }
+  90% {
+    opacity: 0.9;
+    transform: scale(1.1) rotate(5deg);
+  }
+}
+
+/* Gentle, Occasional Electric Sparks on Charred Robot */
+@keyframes spark-pop-gentle-1 {
+  0%, 65%, 100% {
+    opacity: 0;
+    transform: scale(0.2) rotate(0deg);
+  }
+  70% {
+    opacity: 0.9;
+    transform: scale(1.1) rotate(15deg);
+  }
+  75% {
+    opacity: 0.2;
+    transform: scale(0.6) rotate(-10deg);
+  }
+  80% {
+    opacity: 1;
+    transform: scale(1.15) rotate(20deg);
+  }
+  88% {
+    opacity: 0.4;
+    transform: scale(0.7) rotate(-5deg);
+  }
+  94% {
+    opacity: 0;
+    transform: scale(0.2) rotate(0deg);
+  }
+}
+
+@keyframes spark-pop-gentle-2 {
+  0%, 60%, 100% {
+    opacity: 0;
+    transform: scale(0.2) rotate(0deg);
+  }
+  68% {
+    opacity: 0.85;
+    transform: scale(1.05) rotate(-15deg);
+  }
+  74% {
+    opacity: 0.2;
+    transform: scale(0.5) rotate(10deg);
+  }
+  80% {
+    opacity: 0.95;
+    transform: scale(1.1) rotate(-20deg);
+  }
+  86% {
+    opacity: 0.3;
+    transform: scale(0.6) rotate(5deg);
+  }
+  92% {
+    opacity: 0;
+    transform: scale(0.2) rotate(0deg);
+  }
+}
+
+/* Soup Packet Shaking Animation */
+@keyframes packet-shake {
+  0% {
+    transform: rotate(-35deg) translateY(-25px) scale(0.7);
+    opacity: 0;
+  }
+  15% {
+    transform: rotate(-45deg) translateY(0) scale(1);
+    opacity: 1;
+  }
+  25% {
+    transform: rotate(-30deg) translateY(-3px) scale(1);
+  }
+  35% {
+    transform: rotate(-50deg) translateY(2px) scale(1.03);
+  }
+  45% {
+    transform: rotate(-32deg) translateY(-3px) scale(1);
+  }
+  55% {
+    transform: rotate(-48deg) translateY(3px) scale(1.03);
+  }
+  65% {
+    transform: rotate(-30deg) translateY(-2px) scale(1);
+  }
+  75% {
+    transform: rotate(-46deg) translateY(2px) scale(1);
+    opacity: 1;
+  }
+  88% {
+    transform: rotate(-25deg) translateY(-15px) scale(0.9);
+    opacity: 0.7;
+  }
+  100% {
+    transform: rotate(-20deg) translateY(-35px) scale(0.6);
+    opacity: 0;
+  }
+}
+
+.animate-packet-shake {
+  animation: packet-shake 2.2s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* Soup Powder Spray Cascading Particles */
+@keyframes powder-spray {
+  0% {
+    transform: translateY(0) translateX(0) scale(0.6);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+    transform: translateY(6px) translateX(var(--drift-x, 0px)) scale(1);
+  }
+  80% {
+    opacity: 0.9;
+    transform: translateY(24px) translateX(var(--drift-x, 0px)) scale(1);
+  }
+  100% {
+    transform: translateY(34px) translateX(var(--drift-x, 0px)) scale(0.5);
+    opacity: 0;
+  }
+}
+
+.animate-powder-spray {
+  animation: powder-spray 0.65s ease-in infinite;
+}
+
+/* Noodle Dropping */
+@keyframes noodle-drop {
+  0% {
+    transform: translateY(-40px) scale(0.9);
+    opacity: 0;
+  }
+  60% {
+    transform: translateY(0) scale(1.05);
+    opacity: 1;
+  }
+  80% {
+    transform: translateY(-4px) scale(0.98);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Noodle Bloating in Cold Water */
+@keyframes noodle-bloat {
+  0% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+  50% {
+    transform: scale(1.1, 1.15);
+    filter: brightness(0.95);
+  }
+  100% {
+    transform: scale(1.2, 1.25);
+    filter: brightness(0.9);
+  }
+}
+
+/* Roaring Gas Flame */
+@keyframes flame {
+  0%, 100% {
+    transform: scaleY(1) scaleX(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scaleY(1.4) scaleX(1.15);
+    opacity: 1;
+  }
+}
+
+/* Steam Rising */
+@keyframes steam {
+  0% {
+    transform: translateY(0) scale(0.8);
+    opacity: 0.8;
+  }
+  50% {
+    transform: translateY(-14px) scale(1.15);
+    opacity: 0.5;
+  }
+  100% {
+    transform: translateY(-28px) scale(1.5);
+    opacity: 0;
+  }
+}
+
+/* Smoke Puff */
+@keyframes smoke-puff {
+  0% {
+    transform: translateY(0) scale(0.6);
+    opacity: 0.9;
+  }
+  50% {
+    transform: translateY(-18px) scale(1.3);
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(-36px) scale(1.9);
+    opacity: 0;
+  }
+}
+
+/* Flying Ash & Soot Particles Floating Upward */
+@keyframes ash-float-up {
+  0% {
+    transform: translateY(0) translateX(0) rotate(0deg) scale(0.6);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.95;
+    transform: translateY(-30px) translateX(var(--drift-1, 10px)) rotate(45deg) scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: translateY(-90px) translateX(var(--drift-2, -12px)) rotate(120deg) scale(1.1);
+  }
+  80% {
+    opacity: 0.6;
+    transform: translateY(-155px) translateX(var(--drift-3, 15px)) rotate(210deg) scale(0.9);
+  }
+  100% {
+    transform: translateY(-220px) translateX(var(--drift-4, -8px)) rotate(320deg) scale(0.4);
+    opacity: 0;
+  }
+}
+
+.animate-ash-float {
+  animation: ash-float-up var(--duration, 2.6s) ease-out infinite;
+}
+
+/* Sprinkler Radial Spray Animation */
+@keyframes sprinkler-spray-dash {
+  0% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: -48px;
+  }
+}
+
+/* Giant Roaring Flame */
+@keyframes flame-giant {
+  0% {
+    transform: scale(1.1, 1.2) translateY(0) rotate(-2deg);
+  }
+  50% {
+    transform: scale(1.4, 1.7) translateY(-8px) rotate(3deg);
+  }
+  100% {
+    transform: scale(1.2, 1.4) translateY(-3px) rotate(-3deg);
+  }
+}
+
+/* Sprinkler Shower */
+@keyframes sprinkler {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+/* Splashing Droplets */
+@keyframes droplet-pop {
+  0% {
+    transform: translate(0, 0) scale(0);
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--tw-translate-x, 15px), var(--tw-translate-y, -15px)) scale(1.2);
+    opacity: 0;
+  }
+}
+
+/* Utility Animation Classes */
+.animate-bounce-subtle {
+  animation: bounce-subtle 1.8s ease-in-out infinite;
+}
+
+.animate-nod {
+  animation: nod 1s ease-in-out infinite;
+}
+
+.animate-screen-shake {
+  animation: screen-shake 0.6s ease-in-out infinite;
+}
+
+.animate-pot-land {
+  animation: pot-drop-land 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.animate-arm-in-out {
+  animation: arm-enter-exit 2.2s ease-in-out forwards;
+}
+
+.animate-water-container {
+  animation: water-container-fade 2s ease-in-out forwards;
+}
+
+.animate-water-stream {
+  animation: water-pour-stream 2s ease-in-out forwards;
+}
+
+.animate-water-drips {
+  animation: water-drop-cascade 0.8s linear infinite;
+}
+
+.animate-splash-ripple {
+  animation: water-splash-ripple 0.6s ease-out infinite;
+}
+
+/* Pixel Puddle Expanding on Countertop & Table */
+@keyframes pixel-puddle-spread {
+  0% {
+    transform: scaleX(0.2) scaleY(0.3);
+    opacity: 0;
+  }
+  40% {
+    transform: scaleX(0.7) scaleY(0.8);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scaleX(1) scaleY(1);
+    opacity: 0.95;
+  }
+}
+
+.animate-puddle-spread {
+  animation: pixel-puddle-spread 0.8s ease-out forwards;
+}
+
+/* Water Dripping Down Under Sink/Counter Edge */
+@keyframes counter-drip-fall {
+  0% {
+    transform: translateY(0) scaleY(0.4);
+    opacity: 0;
+  }
+  25% {
+    transform: translateY(6px) scaleY(1);
+    opacity: 1;
+  }
+  80% {
+    transform: translateY(28px) scaleY(1.2);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(40px) scaleY(0.5);
+    opacity: 0;
+  }
+}
+
+.animate-counter-drip-1 {
+  animation: counter-drip-fall 1.2s ease-in infinite;
+}
+
+.animate-counter-drip-2 {
+  animation: counter-drip-fall 1.5s ease-in infinite 0.4s;
+}
+
+.animate-counter-drip-3 {
+  animation: counter-drip-fall 1.1s ease-in infinite 0.7s;
+}
+
+.animate-counter-drip-4 {
+  animation: counter-drip-fall 1.4s ease-in infinite 0.2s;
+}
+
+.animate-water-rise {
+  animation: water-level-rise 1.6s ease-out forwards;
+}
+
+.animate-spark {
+  animation: spark-flicker 0.4s ease-in-out infinite;
+}
+
+.animate-spark-1 {
+  animation: spark-pop-gentle-1 2.2s ease-in-out infinite;
+}
+
+.animate-spark-2 {
+  animation: spark-pop-gentle-2 2.6s ease-in-out infinite 0.9s;
+}
+
+.animate-flame {
+  animation: flame 0.28s ease-in-out infinite alternate;
+}
+
+.animate-steam {
+  animation: steam 1.5s linear infinite;
+}
+
+.animate-smoke-puff {
+  animation: smoke-puff 2s linear infinite;
+}
+
+.animate-sprinkler {
+  animation: sprinkler 0.35s linear infinite;
+}
+
+.animate-noodle-drop {
+  animation: noodle-drop 0.6s ease-out forwards;
+}
+
+.animate-noodle-bloat {
+  animation: noodle-bloat 2.5s ease-out forwards;
+}
+
+.animate-powder {
+  animation: powder-fall 1.2s ease-in infinite;
+}
+
+.animate-sprinkler-spray {
+  animation: sprinkler-spray-dash 0.45s linear infinite;
+}
+
+.animate-flame-giant {
+  animation: flame-giant 0.22s ease-in-out infinite alternate;
+}
+
+
+
+/* Noodle Dropping with Rotation Animation */
+@keyframes noodle-drop-spin {
+  0% {
+    transform: translateY(-160px) rotate(-180deg) scale(0.6);
+    opacity: 0;
+  }
+  60% {
+    transform: translateY(12px) rotate(15deg) scale(1.05);
+    opacity: 1;
+  }
+  80% {
+    transform: translateY(-6px) rotate(-5deg) scale(0.98);
+  }
+  100% {
+    transform: translateY(0) rotate(0deg) scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-noodle-drop-spin {
+  animation: noodle-drop-spin 0.75s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* Manga Gloom Despair Vertical Hatching Lines */
+@keyframes gloom-despair-float {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 0.92;
+  }
+  50% {
+    transform: translateY(1.5px);
+    opacity: 0.75;
+  }
+}
+
+.animate-gloom-lines {
+  animation: gloom-despair-float 1.8s ease-in-out infinite;
+}
